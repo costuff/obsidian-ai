@@ -1,0 +1,142 @@
+@startuml Obsidian-RAG-Architecture
+
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam component {
+    BackgroundColor #E8F4F8
+    BorderColor #0A7FA0
+}
+skinparam database {
+    BackgroundColor #F0E8F4
+    BorderColor #6A0FA0
+}
+skinparam cloud {
+    BackgroundColor #F8F0E8
+    BorderColor #A07F0F
+}
+
+title Obsidian RAG Architecture
+subtitle FastAPI-based Retrieval-Augmented Generation System
+
+package "Data Layer" {
+    cloud "Obsidian Vault" as vault {
+        note right
+            User's markdown notes
+            organized in folders
+        end note
+    }
+    
+    database "Qdrant Vector DB" as qdrant {
+        note right
+            Indexed embeddings
+            Fast semantic search
+        end note
+    }
+}
+
+package "Processing Layer" {
+    component "LlamaIndex" as llama_index {
+        note right
+            Document indexing
+            Chunk management
+            Query routing
+        end note
+    }
+    
+    component "FastEmbed" as fastembed {
+        note right
+            Sentence embeddings
+            BAAI/bge-small-en-v1.5
+            Local inference
+        end note
+    }
+    
+    component "Ollama LLM Runtime" as ollama {
+        note right
+            Local LLM execution
+            llama3.2:3b model
+            No external API calls
+        end note
+    }
+}
+
+package "API Layer" {
+    component "FastAPI Server" as fastapi {
+        note right
+            RESTful endpoints
+            CORS enabled
+            Multi-note retrieval
+        end note
+    }
+    
+    component "/ask" as ask_ep {
+        note right
+            Multi-source QA
+            Returns answer + sources
+        end note
+    }
+    
+    component "/propose-append" as propose_ep {
+        note right
+            Generate diffs
+            Preview before apply
+        end note
+    }
+    
+    component "/apply-append" as apply_ep {
+        note right
+            Write to Obsidian
+            Atomic operations
+        end note
+    }
+    
+    component "/health, /diag" as health_ep {
+        note right
+            Monitoring endpoints
+            Config inspection
+        end note
+    }
+}
+
+package "Client Layer" {
+    component "Obsidian Plugin" as obsidian_plugin {
+        note right
+            User interface
+            Integrated in editor
+            On-demand queries
+        end note
+    }
+}
+
+' Data flow connections
+vault ..> llama_index : load_data()
+llama_index --> fastembed : embed chunks
+fastembed --> qdrant : store vectors
+llama_index --> qdrant : retrieve similar
+
+fastapi --> ask_ep
+fastapi --> propose_ep
+fastapi --> apply_ep
+fastapi --> health_ep
+
+ask_ep --> llama_index : retrieve()
+llama_index --> ollama : generate synthesis
+ollama --> ask_ep : answer
+
+propose_ep --> vault : read note
+apply_ep --> vault : write note
+
+obsidian_plugin --> fastapi : HTTP requests
+fastapi --> obsidian_plugin : JSON responses
+
+' Legend
+note bottom of fastapi
+    **Key Features:**
+    • Local-only LLM (no external APIs)
+    • Multi-note context (top_k=3+)
+    • Semantic search via embeddings
+    • Atomic file operations
+    • RESTful API design
+end note
+
+@enduml

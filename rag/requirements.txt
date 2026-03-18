@@ -1,0 +1,18 @@
+fastapi
+uvicorn[standard]
+
+# LlamaIndex split packages
+llama-index-core
+llama-index-readers-obsidian
+llama-index-embeddings-fastembed
+llama-index-vector-stores-qdrant
+llama-index-llms-ollama    # <-- NEW
+
+# Qdrant client + local FastEmbed runtime
+qdrant-client[fastembed]
+fastembed
+
+# Testing & development
+pytest
+pytest-asyncio
+httpx
