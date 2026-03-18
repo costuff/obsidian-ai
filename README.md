@@ -65,6 +65,8 @@ The system consists of:
 
 **View the Architecture Diagram:**
 
+![Obsidian RAG Architecture](https://www.plantuml.com/plantuml/svg/TLHDRzim3BthLn3PfGNc15knImv3qtRTEcHhjdOz3GXectQ4o98hoKwpOVzzb9mF9q6HWwF7nwz7IfVEe_LDfOINNX7Sfqxc4ZNyd7o6YSqMqbFc6qj2kANKDLgi8CLiMLhJwFpQA6FXpUqa_7gCp5IrqQJzWrzpLCinK9UAezJiYoN1u5f9jiCKrsG7y5V0tWa6kp9cgYcb7W0wC1jiNaTC_Ei5cypkNebqYyu7wmFPDfWvKC4GrlAGDqAtZ5R-pga-CjRMrCPHWdLDEe-y3NJAPOvQzvaHEEKj29LVl8KHDrL6OeS4Ph-tcJKPEITr-KgBKuKLtkcSNc8K5Ovp6SwdKdogKif_wxEhoUHkb9QKk0gLIaWdxRlXX_ETFXHuHpE9WTatVY-6xySNQUTW8d9Gz0rwx9URypb5nvOVkKKEzyGhmQjpSnKZF4UGUOLHETdU0ZnXepmdhT0kSxFIe8qdr-LjWosaFLeDI9AFsod36BuyFivu1PyRSjw9BHuuntvZ-Ffm_vsvZfjsvCG1UxCPVQYt10VCxSJxu7wweeiKqTwqEBqbRoMruSOeQeDEsQBHIoVwj6rtSKRiL98cYvuW0ZaloYc_4vZ9RQUxavLKQALVWoFaUtxYqGsLFTnQ-mKv-OS0jLkH5HlJNXDc5LAZsYd7cx1J9lBYg6A3cCSHmWZIHgeSSbaKOYlO0HUzgMG6AwwIH0SEXyUAAOFvF6pNsRdOYtBGikE6QTCuZpHcjx9SU335TgY_UDfGSGgPH7jcjASNpntdWeVIMEt0cSPcB8Bd6QMDbqOF1T_nsCucR6ey5ntYRX-PgSbG9OMqZeFrtjEnIDWHE0VPeDnq-WtudMBKKSLrS-ERPM3ZIle5T1Sd4B2WJiCeZUlCjQLMqgfxVdfrNVBVyBx_1m)
+
 1. **Online viewer** (easiest): Copy contents of [ARCHITECTURE.puml](./ARCHITECTURE.puml) and paste in [PlantUML Online Editor](https://www.plantuml.com/plantuml/uml/)
 2. **Generate locally**: `brew install plantuml && plantuml ARCHITECTURE.puml`
 3. **Source file**: [ARCHITECTURE.puml](./ARCHITECTURE.puml)
