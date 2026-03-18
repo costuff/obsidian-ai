@@ -63,7 +63,19 @@ The system consists of:
     └────────────────────┘
 ```
 
-For a detailed PlantUML diagram, see [ARCHITECTURE.puml](./ARCHITECTURE.puml).
+**View the Architecture Diagram:**
+
+1. **Online viewer** (easiest): Copy contents of [ARCHITECTURE.puml](./ARCHITECTURE.puml) and paste in [PlantUML Online Editor](https://www.plantuml.com/plantuml/uml/)
+2. **Generate locally**: `brew install plantuml && plantuml ARCHITECTURE.puml`
+3. **Source file**: [ARCHITECTURE.puml](./ARCHITECTURE.puml)
+
+**Architecture Overview:**
+- **Obsidian Vault** → Markdown notes storage
+- **LlamaIndex** → Document loading & multi-note retrieval
+- **Qdrant** → Vector database for semantic search
+- **Ollama** → Local LLM inference (llama3.2:3b, no external APIs)
+- **FastEmbed** → Sentence embeddings (BAAI/bge-small-en-v1.5)
+- **FastAPI** → RESTful endpoints (/ask, /propose-append, /apply-append)
 
 ## Quick Start
 
